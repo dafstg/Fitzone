@@ -30,7 +30,7 @@
 
 <script>
   (function () {
-    var tersimpan = localStorage.getItem('tema');
+    let tersimpan = localStorage.getItem('tema');
     if (tersimpan === 'gelap') {
       document.documentElement.classList.add('mode-gelap');
     } else if (tersimpan === 'terang') {
@@ -44,10 +44,10 @@
 <!-- Wrapper anti-crash script.js untuk multi-page tanpa ubah file js -->
 <script>
   (function(){
-    var orig = Document.prototype.addEventListener;
+    let orig = Document.prototype.addEventListener;
     Document.prototype.addEventListener = function(type, listener){
       if(type === 'DOMContentLoaded'){
-        var wrapped = function(){
+        let wrapped = function(){
           try{ window.menuMobile && window.menuMobile(); }catch(e){}
           try{ window.gantiTema && window.gantiTema(); }catch(e){}
           try{ if(document.getElementById('barProgres')) window.scrollHalaman && window.scrollHalaman(); }catch(e){}
@@ -431,7 +431,7 @@
 
 <script>
 (function(){
-  var paket = document.querySelectorAll('.paket');
+  let paket = document.querySelectorAll('.paket');
   paket.forEach(function(kartu){
     kartu.addEventListener('click', function(e){
       if(e.target.closest('a[href="#gabung"]')) return;
@@ -448,7 +448,7 @@
         paket.forEach(function(lain){ lain.style.opacity=''; });
       }, 1200);
     });
-    var btn = kartu.querySelector('a[href="#gabung"]');
+    let btn = kartu.querySelector('a[href="#gabung"]');
     if(btn){
       btn.addEventListener('click', function(e){
         e.stopPropagation();

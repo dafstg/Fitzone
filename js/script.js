@@ -19,11 +19,11 @@
 
 // Mengubah angka jadi format ribuan: 350000 menjadi 350.000
 function formatRupiah(angka) {
-  var teks = String(angka);
-  var hasil = "";
-  var jumlah = 0;
+  let teks = String(angka);
+  let hasil = "";
+  let jumlah = 0;
 
-  for (var i = teks.length - 1; i >= 0; i--) {
+  for (let i = teks.length - 1; i >= 0; i--) {
     jumlah++;
     hasil = teks[i] + hasil;
     if (jumlah % 3 === 0 && i > 0) {
@@ -36,7 +36,7 @@ function formatRupiah(angka) {
 
 // Menampilkan notifikasi sebentar di bawah layar
 function tampilNotifikasi(pesan) {
-  var kotak = document.getElementById('notifikasi');
+  let kotak = document.getElementById('notifikasi');
   kotak.textContent = pesan;
   kotak.classList.add('tampil');
 
@@ -51,11 +51,11 @@ function tampilNotifikasi(pesan) {
    1. MENU MOBILE
    ========================================================== */
 function menuMobile() {
-  var tombol = document.getElementById('tombolMenu');
-  var menu = document.getElementById('menuMobile');
+  let tombol = document.getElementById('tombolMenu');
+  let menu = document.getElementById('menuMobile');
 
   tombol.addEventListener('click', function () {
-    var sedangBuka = menu.classList.contains('buka');
+    let sedangBuka = menu.classList.contains('buka');
 
     if (sedangBuka) {
       menu.classList.remove('buka');
@@ -69,8 +69,8 @@ function menuMobile() {
   });
 
   // Tutup menu kalau salah satu link di diklik
-  var daftarLink = menu.querySelectorAll('a');
-  for (var i = 0; i < daftarLink.length; i++) {
+  let daftarLink = menu.querySelectorAll('a');
+  for (let i = 0; i < daftarLink.length; i++) {
     daftarLink[i].addEventListener('click', function () {
       menu.classList.remove('buka');
       tombol.classList.remove('menu-terbuka');
@@ -83,11 +83,11 @@ function menuMobile() {
    2. GANTI MODE TERANG / GELAP
    ========================================================== */
 function gantiTema() {
-  var tombol = document.getElementById('tombolTema');
+  let tombol = document.getElementById('tombolTema');
 
   tombol.addEventListener('click', function () {
-    var halaman = document.documentElement;
-    var sedangGelap = halaman.classList.contains('mode-gelap');
+    let halaman = document.documentElement;
+    let sedangGelap = halaman.classList.contains('mode-gelap');
 
     if (sedangGelap) {
       // Ubah ke mode terang
@@ -108,17 +108,17 @@ function gantiTema() {
    3. BAR PROGRES SCROLL + TOMBOL KE ATAS + LINK MENU AKTIF
    ========================================================== */
 function scrollHalaman() {
-  var bar = document.getElementById('barProgres');
-  var tombolAtas = document.getElementById('tombolAtas');
-  var daftarLink = document.querySelectorAll('#menuNavigasi .link-nav');
-  var semuaSection = document.querySelectorAll('main section');
+  let bar = document.getElementById('barProgres');
+  let tombolAtas = document.getElementById('tombolAtas');
+  let daftarLink = document.querySelectorAll('#menuNavigasi .link-nav');
+  let semuaSection = document.querySelectorAll('main section');
 
   window.addEventListener('scroll', function () {
-    var posisi = window.pageYOffset;
-    var tinggiDoc = document.body.scrollHeight - window.innerHeight;
+    let posisi = window.pageYOffset;
+    let tinggiDoc = document.body.scrollHeight - window.innerHeight;
 
     // Update bar progres
-    var persen = (posisi / tinggiDoc) * 100;
+    let persen = (posisi / tinggiDoc) * 100;
     bar.style.width = persen + '%';
 
     // Tampilkan tombol kembali ke atas
@@ -131,13 +131,13 @@ function scrollHalaman() {
     }
 
     // Geser highlight menu sesuai section yang sedang dibaca
-    for (var i = 0; i < semuaSection.length; i++) {
+    for (let i = 0; i < semuaSection.length; i++) {
       if (semuaSection[i].offsetTop - 150 <= posisi) {
-        for (var j = 0; j < daftarLink.length; j++) {
+        for (let j = 0; j < daftarLink.length; j++) {
           daftarLink[j].classList.remove('aktif');
         }
-        var idSection = semuaSection[i].getAttribute('id');
-        for (var k = 0; k < daftarLink.length; k++) {
+        let idSection = semuaSection[i].getAttribute('id');
+        for (let k = 0; k < daftarLink.length; k++) {
           if (daftarLink[k].getAttribute('href') === '#' + idSection) {
             daftarLink[k].classList.add('aktif');
           }
@@ -157,17 +157,17 @@ function scrollHalaman() {
    3. ANIMASI ANGKA STATISTIK NAIK
    ========================================================== */
 function animasiAngka() {
-  var semuaAngka = document.querySelectorAll('[data-hitung]');
+  let semuaAngka = document.querySelectorAll('[data-hitung]');
 
-  for (var i = 0; i < semuaAngka.length; i++) {
+  for (let i = 0; i < semuaAngka.length; i++) {
     (function (elemen) {
-      var target = parseInt(elemen.getAttribute('data-hitung'), 10);
-      var akhir = elemen.getAttribute('data-akhir') || '';
-      var desimal = parseInt(elemen.getAttribute('data-desimal') || '0', 10);
-      var nilaiSekarang = 0;
-      var langkah = target / 40; // dibagi 40 supaya halus
+      let target = parseInt(elemen.getAttribute('data-hitung'), 10);
+      let akhir = elemen.getAttribute('data-akhir') || '';
+      let desimal = parseInt(elemen.getAttribute('data-desimal') || '0', 10);
+      let nilaiSekarang = 0;
+      let langkah = target / 40; // dibagi 40 supaya halus
 
-      var timer = setInterval(function () {
+      let timer = setInterval(function () {
         nilaiSekarang += langkah;
 
         if (nilaiSekarang >= target) {
@@ -175,7 +175,7 @@ function animasiAngka() {
           clearInterval(timer);
         }
 
-        var tampil;
+        let tampil;
         if (desimal > 0) {
           tampil = nilaiSekarang.toFixed(desimal);
         } else {
@@ -193,12 +193,12 @@ function animasiAngka() {
    4. ANIMASI MUNCUL SAAT SCROLL
    ========================================================== */
 function animasiScroll() {
-  var elemen = document.querySelectorAll('.tampil-saat-scroll');
+  let elemen = document.querySelectorAll('.tampil-saat-scroll');
 
   // Fungsi untuk menampilkan elemen satu per satu
   function cekPosisi() {
-    for (var i = 0; i < elemen.length; i++) {
-      var posisi = elemen[i].getBoundingClientRect().top;
+    for (let i = 0; i < elemen.length; i++) {
+      let posisi = elemen[i].getBoundingClientRect().top;
 
       // Kalau sudah terlihat di layar, tampilkan
       if (posisi < 600) {
@@ -215,7 +215,7 @@ function animasiScroll() {
 
   // Pengaman: kalau JavaScript tidak berjalan, semua tetap tampil
   setTimeout(function () {
-    for (var i = 0; i < elemen.length; i++) {
+    for (let i = 0; i < elemen.length; i++) {
       elemen[i].classList.add('tampil');
     }
   }, 2000);
@@ -226,29 +226,29 @@ function animasiScroll() {
    5. FILTER JADWAL PER HARI
    ========================================================== */
 function filterJadwal() {
-  var wadahTombol = document.getElementById('filterHari');
-  var tombolSemua = wadahTombol.querySelectorAll('.tombol-filter');
-  var barisJadwal = document.querySelectorAll('#isiJadwal tr');
-  var angkaSesi = document.getElementById('jumlahSesi');
-  var pesanKosong = document.getElementById('jadwalKosong');
+  let wadahTombol = document.getElementById('filterHari');
+  let tombolSemua = wadahTombol.querySelectorAll('.tombol-filter');
+  let barisJadwal = document.querySelectorAll('#isiJadwal tr');
+  let angkaSesi = document.getElementById('jumlahSesi');
+  let pesanKosong = document.getElementById('jadwalKosong');
 
   wadahTombol.addEventListener('click', function (acara) {
-    var tombol = acara.target.closest('.tombol-filter');
+    let tombol = acara.target.closest('.tombol-filter');
     if (!tombol) return;
 
-    var hariDipilih = tombol.getAttribute('data-hari');
-    var jumlahTampil = 0;
+    let hariDipilih = tombol.getAttribute('data-hari');
+    let jumlahTampil = 0;
 
     // Tandai tombol yang sedang aktif
-    for (var i = 0; i < tombolSemua.length; i++) {
+    for (let i = 0; i < tombolSemua.length; i++) {
       tombolSemua[i].classList.remove('aktif');
     }
     tombol.classList.add('aktif');
 
     // Sembunyikan baris yang tidak sesuai hari
-    for (var j = 0; j < barisJadwal.length; j++) {
-      var hariBaris = barisJadwal[j].getAttribute('data-hari');
-      var cocok = false;
+    for (let j = 0; j < barisJadwal.length; j++) {
+      let hariBaris = barisJadwal[j].getAttribute('data-hari');
+      let cocok = false;
 
       if (hariDipilih === 'semua') {
         cocok = true;
@@ -287,22 +287,22 @@ function filterJadwal() {
    6. FILTER PROGRAM PER KATEGORI
    ========================================================== */
 function filterProgram() {
-  var tombolFilter = document.querySelectorAll('[data-filter-program]');
-  var kartuProgram = document.querySelectorAll('#daftarProgram .kartu');
-  var pesanKosong = document.getElementById('programKosong');
+  let tombolFilter = document.querySelectorAll('[data-filter-program]');
+  let kartuProgram = document.querySelectorAll('#daftarProgram .kartu');
+  let pesanKosong = document.getElementById('programKosong');
 
-  for (var i = 0; i < tombolFilter.length; i++) {
+  for (let i = 0; i < tombolFilter.length; i++) {
     tombolFilter[i].addEventListener('click', function () {
-      var kategori = this.getAttribute('data-filter-program');
-      var jumlahTampil = 0;
+      let kategori = this.getAttribute('data-filter-program');
+      let jumlahTampil = 0;
 
-      for (var j = 0; j < tombolFilter.length; j++) {
+      for (let j = 0; j < tombolFilter.length; j++) {
         tombolFilter[j].classList.remove('aktif');
       }
       this.classList.add('aktif');
 
-      for (var k = 0; k < kartuProgram.length; k++) {
-        var kategoriKartu = kartuProgram[k].getAttribute('data-kategori');
+      for (let k = 0; k < kartuProgram.length; k++) {
+        let kategoriKartu = kartuProgram[k].getAttribute('data-kategori');
 
         if (kategori === 'semua' || kategoriKartu === kategori) {
           kartuProgram[k].classList.remove('hidden');
@@ -328,12 +328,12 @@ function filterProgram() {
    7. MODAL DETAIL PROGRAM
    ========================================================== */
 function modalProgram() {
-  var tombolDetail = document.querySelectorAll('.detail-program');
-  var modal = document.getElementById('modalProgram');
-  var latar = document.getElementById('latarModal');
-  var judul = document.getElementById('modalJudul');
-  var info = document.getElementById('modalInfo');
-  var teks = document.getElementById('modalTeks');
+  let tombolDetail = document.querySelectorAll('.detail-program');
+  let modal = document.getElementById('modalProgram');
+  let latar = document.getElementById('latarModal');
+  let judul = document.getElementById('modalJudul');
+  let info = document.getElementById('modalInfo');
+  let teks = document.getElementById('modalTeks');
 
   function bukaModal() {
     modal.classList.add('buka');
@@ -345,7 +345,7 @@ function modalProgram() {
     document.body.style.overflow = '';
   }
 
-  for (var i = 0; i < tombolDetail.length; i++) {
+  for (let i = 0; i < tombolDetail.length; i++) {
     tombolDetail[i].addEventListener('click', function () {
       judul.textContent = this.getAttribute('data-judul');
       info.textContent = this.getAttribute('data-info');
@@ -372,35 +372,35 @@ function modalProgram() {
    8. GANTI HARGA BULANAN / TAHUNAN
    ========================================================== */
 function gantiHarga() {
-  var tombolPeriode = document.querySelectorAll('[data-periode]');
-  var semuaHarga = document.querySelectorAll('.harga');
-  var labelPeriode = document.querySelectorAll('[data-teks-periode]');
-  var labelHemat = document.querySelectorAll('[data-teks-hemat]');
+  let tombolPeriode = document.querySelectorAll('[data-periode]');
+  let semuaHarga = document.querySelectorAll('.harga');
+  let labelPeriode = document.querySelectorAll('[data-teks-periode]');
+  let labelHemat = document.querySelectorAll('[data-teks-hemat]');
 
-  for (var i = 0; i < tombolPeriode.length; i++) {
+  for (let i = 0; i < tombolPeriode.length; i++) {
     tombolPeriode[i].addEventListener('click', function () {
-      var periode = this.getAttribute('data-periode');
+      let periode = this.getAttribute('data-periode');
 
-      for (var j = 0; j < tombolPeriode.length; j++) {
+      for (let j = 0; j < tombolPeriode.length; j++) {
         tombolPeriode[j].classList.remove('aktif');
       }
       this.classList.add('aktif');
 
       // Efek hilangnya angka dulu, lalu diganti
-      for (var k = 0; k < semuaHarga.length; k++) {
+      for (let k = 0; k < semuaHarga.length; k++) {
         semuaHarga[k].classList.add('ganti');
       }
 
       setTimeout(function () {
-        for (var m = 0; m < semuaHarga.length; m++) {
-          var harga = parseInt(semuaHarga[m].getAttribute('data-harga-' + periode), 10);
-          var hargaBulanan = parseInt(semuaHarga[m].getAttribute('data-harga-bulan'), 10);
-          var selisih = hargaBulanan * 12 - harga;
+        for (let m = 0; m < semuaHarga.length; m++) {
+          let harga = parseInt(semuaHarga[m].getAttribute('data-harga-' + periode), 10);
+          let hargaBulanan = parseInt(semuaHarga[m].getAttribute('data-harga-bulan'), 10);
+          let selisih = hargaBulanan * 12 - harga;
 
           semuaHarga[m].textContent = formatRupiah(harga);
 
           // Tulis keterangan hemat
-          for (var n = 0; n < labelHemat.length; n++) {
+          for (let n = 0; n < labelHemat.length; n++) {
             if (periode === 'tahun' && selisih > 0) {
               labelHemat[n].textContent = 'Hemat Rp ' + formatRupiah(selisih) + ' per tahun';
             } else {
@@ -410,7 +410,7 @@ function gantiHarga() {
         }
 
         // Ubah label /bulan jadi /tahun
-        for (var p = 0; p < labelPeriode.length; p++) {
+        for (let p = 0; p < labelPeriode.length; p++) {
           if (periode === 'tahun') {
             labelPeriode[p].textContent = '/tahun';
           } else {
@@ -418,7 +418,7 @@ function gantiHarga() {
           }
         }
 
-        for (var q = 0; q < semuaHarga.length; q++) {
+        for (let q = 0; q < semuaHarga.length; q++) {
           semuaHarga[q].classList.remove('ganti');
         }
 
@@ -437,8 +437,8 @@ function gantiHarga() {
 // BMI
 
 function hitungBMI(berat, tinggi) {
-  var tinggiMeter = tinggi / 100;
-  var bmi = berat / (tinggiMeter * tinggiMeter);
+  let tinggiMeter = tinggi / 100;
+  let bmi = berat / (tinggiMeter * tinggiMeter);
   return bmi;
 }
 
@@ -473,54 +473,54 @@ function kategoriBMI(bmi) {
 
 // Fungsi mengubah nilai BMI menjadi sudut jarum (derajat)
 function sudutJarum(bmi) {
-  var batasMinimum = 10;
-  var batasMaksimum = 40;
-  var nilai = bmi;
+  let batasMinimum = 10;
+  let batasMaksimum = 40;
+  let nilai = bmi;
 
   // Batasi nilai supaya tidak keluar dari grafik
   if (nilai < batasMinimum) nilai = batasMinimum;
   if (nilai > batasMaksimum) nilai = batasMaksimum;
 
-  var sudut = ((nilai - 25) / 15) * 90;
+  let sudut = ((nilai - 25) / 15) * 90;
   return sudut;
 }
 
 // Fungsi mengubah nilai BMI menjadi posisi penanda pada bar skala
 function posisiPenanda(bmi) {
-  var batasMinimum = 14;
-  var batasMaksimum = 36;
-  var nilai = bmi;
+  let batasMinimum = 14;
+  let batasMaksimum = 36;
+  let nilai = bmi;
 
   if (nilai < batasMinimum) nilai = batasMinimum;
   if (nilai > batasMaksimum) nilai = batasMaksimum;
 
-  var posisi = ((nilai - batasMinimum) / (batasMaksimum - batasMinimum)) * 100;
+  let posisi = ((nilai - batasMinimum) / (batasMaksimum - batasMinimum)) * 100;
   return posisi;
 }
 
 function kalkulatorBMI() {
-  var form = document.getElementById('formBmi');
-  var inputBerat = document.getElementById('berat');
-  var inputTinggi = document.getElementById('tinggi');
-  var barisBerat = document.getElementById('barisBerat');
-  var barisTinggi = document.getElementById('barisTinggi');
-  var nilaiBmi = document.getElementById('nilaiBmi');
-  var kategori = document.getElementById('kategoriBmi');
-  var beratIdeal = document.getElementById('beratIdeal');
-  var jarum = document.getElementById('jarumBmi');
-  var penanda = document.getElementById('penandaBmi');
-  var teksSaran = document.getElementById('teksSaran');
-  var tombolReset = document.getElementById('tombolResetBmi');
+  let form = document.getElementById('formBmi');
+  let inputBerat = document.getElementById('berat');
+  let inputTinggi = document.getElementById('tinggi');
+  let barisBerat = document.getElementById('barisBerat');
+  let barisTinggi = document.getElementById('barisTinggi');
+  let nilaiBmi = document.getElementById('nilaiBmi');
+  let kategori = document.getElementById('kategoriBmi');
+  let beratIdeal = document.getElementById('beratIdeal');
+  let jarum = document.getElementById('jarumBmi');
+  let penanda = document.getElementById('penandaBmi');
+  let teksSaran = document.getElementById('teksSaran');
+  let tombolReset = document.getElementById('tombolResetBmi');
 
   form.addEventListener('submit', function (acara) {
     acara.preventDefault();
 
-    var berat = parseFloat(inputBerat.value);
-    var tinggi = parseFloat(inputTinggi.value);
+    let berat = parseFloat(inputBerat.value);
+    let tinggi = parseFloat(inputTinggi.value);
 
     // Validasi input
-    var beratValid = (berat >= 20 && berat <= 300);
-    var tinggiValid = (tinggi >= 100 && tinggi <= 250);
+    let beratValid = (berat >= 20 && berat <= 300);
+    let tinggiValid = (tinggi >= 100 && tinggi <= 250);
 
     if (!beratValid) {
       barisBerat.classList.add('error');
@@ -540,13 +540,13 @@ function kalkulatorBMI() {
     }
 
     // Menghitung BMI
-    var bmi = hitungBMI(berat, tinggi);
-    var hasil = kategoriBMI(bmi);
+    let bmi = hitungBMI(berat, tinggi);
+    let hasil = kategoriBMI(bmi);
 
     // Menghitung berat ideal
-    var tinggiMeter = tinggi / 100;
-    var idealMinimum = 18.5 * tinggiMeter * tinggiMeter;
-    var idealMaksimum = 24.9 * tinggiMeter * tinggiMeter;
+    let tinggiMeter = tinggi / 100;
+    let idealMinimum = 18.5 * tinggiMeter * tinggiMeter;
+    let idealMaksimum = 24.9 * tinggiMeter * tinggiMeter;
 
     // Menampilkan hasil
     nilaiBmi.textContent = bmi.toFixed(1);
@@ -599,13 +599,13 @@ function kalkulatorBMI() {
 
 // Fungsi mengecek format email
 function cekEmail(teks) {
-  var pola = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  let pola = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
   return pola.test(teks);
 }
 
 // Fungsi mengecek nomor telepon
 function cekTelepon(teks) {
-  var angka = teks.replace(/[^0-9]/g, '');
+  let angka = teks.replace(/[^0-9]/g, '');
 
   if (angka.length < 10) {
     return false;
@@ -617,25 +617,25 @@ function cekTelepon(teks) {
 }
 
 function validasiGabung() {
-  var form = document.getElementById('formGabung');
-  var pesanSukses = document.getElementById('pesanSukses');
-  var teksSukses = document.getElementById('teksSukses');
-  var tombolDaftarLagi = document.getElementById('tombolDaftarLagi');
+  let form = document.getElementById('formGabung');
+  let pesanSukses = document.getElementById('pesanSukses');
+  let teksSukses = document.getElementById('teksSukses');
+  let tombolDaftarLagi = document.getElementById('tombolDaftarLagi');
 
   form.addEventListener('submit', function (acara) {
     acara.preventDefault();
 
     // Mengambil nilai dari setiap isian
-    var nama = form.nama.value.trim();
-    var email = form.email.value.trim();
-    var telepon = form.hp.value.trim();
-    var umur = parseInt(form.umur.value, 10);
-    var paket = form.paket.value;
-    var minat = form.minat.value;
-    var setuju = form.setuju.checked;
+    let nama = form.nama.value.trim();
+    let email = form.email.value.trim();
+    let telepon = form.hp.value.trim();
+    let umur = parseInt(form.umur.value, 10);
+    let paket = form.paket.value;
+    let minat = form.minat.value;
+    let setuju = form.setuju.checked;
 
     // Daftar isian yang salah
-    var salah = [];
+    let salah = [];
 
     // Cek nama
     if (nama.length < 3) {
@@ -712,10 +712,10 @@ function validasiGabung() {
   });
 
   // Hilangkan tanda error saat isian diperbaiki
-  var semuaIsian = form.querySelectorAll('input, select, textarea');
-  for (var i = 0; i < semuaIsian.length; i++) {
+  let semuaIsian = form.querySelectorAll('input, select, textarea');
+  for (let i = 0; i < semuaIsian.length; i++) {
     semuaIsian[i].addEventListener('input', function () {
-      var baris = this.closest('.baris-input');
+      let baris = this.closest('.baris-input');
       if (baris) {
         baris.classList.remove('error');
       }
@@ -735,12 +735,12 @@ function validasiGabung() {
    11. ACCORDION FAQ
    ========================================================== */
 function accordionFaq() {
-  var semuaItem = document.querySelectorAll('.item-faq');
+  let semuaItem = document.querySelectorAll('.item-faq');
 
-  for (var i = 0; i < semuaItem.length; i++) {
+  for (let i = 0; i < semuaItem.length; i++) {
     (function (item) {
-      var tombol = item.querySelector('.tombol-faq');
-      var panel = item.querySelector('.pesan-faq');
+      let tombol = item.querySelector('.tombol-faq');
+      let panel = item.querySelector('.pesan-faq');
 
       // Panel pertama langsung dibuka
       if (item.classList.contains('buka')) {
@@ -748,12 +748,12 @@ function accordionFaq() {
       }
 
       tombol.addEventListener('click', function () {
-        var sedangBuka = item.classList.contains('buka');
+        let sedangBuka = item.classList.contains('buka');
 
         // Tutup semua panel lain
-        for (var j = 0; j < semuaItem.length; j++) {
+        for (let j = 0; j < semuaItem.length; j++) {
           semuaItem[j].classList.remove('buka');
-          var panelLain = semuaItem[j].querySelector('.pesan-faq');
+          let panelLain = semuaItem[j].querySelector('.pesan-faq');
           panelLain.style.maxHeight = '0px';
         }
 

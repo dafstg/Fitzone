@@ -19,7 +19,7 @@
 </script>
 <script>
   (function () {
-    var tersimpan = localStorage.getItem('tema');
+    let tersimpan = localStorage.getItem('tema');
     if (tersimpan === 'gelap') { document.documentElement.classList.add('mode-gelap'); }
     else if (tersimpan === 'terang') { document.documentElement.classList.remove('mode-gelap'); }
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches) { document.documentElement.classList.add('mode-gelap'); }
@@ -27,10 +27,10 @@
 </script>
 <script>
   (function(){
-    var orig = Document.prototype.addEventListener;
+    let orig = Document.prototype.addEventListener;
     Document.prototype.addEventListener = function(type, listener){
       if(type==='DOMContentLoaded'){
-        var wrapped = function(){
+        let wrapped = function(){
           try{ window.menuMobile && window.menuMobile(); }catch(e){}
           try{ window.gantiTema && window.gantiTema(); }catch(e){}
           try{ window.animasiScroll && window.animasiScroll(); }catch(e){}
