@@ -25,11 +25,11 @@
           return '<option value="' + s + '"' + (d.status === s ? ' selected' : '') + '>' + s + '</option>';
         }).join('');
         html += '<tr class="border-b border-gray-100">'
-          + '<td class="py-2 pr-3">' + aman(d.nama) + '</td>'
+          + '<td class="py-2 pr-3 whitespace-nowrap">' + aman(d.nama) + '</td>'
           + '<td class="py-2 pr-3">' + aman(d.email) + '</td>'
           + '<td class="py-2 pr-3"><input class="input-form !py-1" data-id="' + aman(d.id) + '" data-kolom="paket" value="' + aman(d.paket) + '"></td>'
           + '<td class="py-2 pr-3"><input class="input-form !py-1" data-id="' + aman(d.id) + '" data-kolom="program" value="' + aman(d.program) + '"></td>'
-          + '<td class="py-2 pr-3"><select class="input-form !py-1" data-id="' + aman(d.id) + '" data-kolom="status">' + opsi + '</select></td>'
+          + '<td class="py-2 pr-3"><select class="input-form !py-1 min-w-[9rem]" data-id="' + aman(d.id) + '" data-kolom="status">' + opsi + '</select></td>'
           + '<td class="py-2 whitespace-nowrap"><button type="button" class="simpan text-biru font-semibold mr-3" data-id="' + aman(d.id) + '">Simpan</button><button type="button" class="hapus text-red-600 font-semibold" data-id="' + aman(d.id) + '">Hapus</button></td>'
           + '</tr>';
       });
