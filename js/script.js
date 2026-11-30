@@ -633,6 +633,7 @@ function validasiGabung() {
     let paket = form.paket.value;
     let minat = form.minat.value;
     let setuju = form.setuju.checked;
+    let password = form.password.value.trim();
 
     // Daftar isian yang salah
     let salah = [];
@@ -651,6 +652,13 @@ function validasiGabung() {
       salah.push('email');
     } else {
       document.getElementById('barisEmail').classList.remove('error');
+    }
+
+    if (password.length < 6) {
+      document.getElementById('barisPassword').classList.add('error');
+      salah.push('password');
+    } else {
+      document.getElementById('barisPassword').classList.remove('error');
     }
 
     // Cek nomor telepon
@@ -700,15 +708,32 @@ function validasiGabung() {
     }
 
     // Kalau semua benar, tampilkan pesan sukses
-    teksSukses.textContent = 'Terima kasih ' + nama + '. Pendaftaran paket ' + paket +
-      ' dengan program ' + minat + ' sudah kami terima. Tim FitZone akan menghubungi ' +
-      telepon + ' maksimal satu hari kerja.';
+    let tombolKirim = form.querySelector('button[type="submit"]');
+    tombolKirim.disabled = true;
 
-    form.classList.add('hidden');
-    pesanSukses.classList.remove('hidden');
-    pesanSukses.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.db.tambahPendaftaran({
+      nama: nama,
+      email: email,
+      telepon: telepon,
+      umur: umur,
+      paket: paket,
+      program: minat,
+      catatan: form.pesan.value.trim()
+    }).then(function () {
+      teksSukses.textContent = 'Terima kasih ' + nama + '. Pendaftaran paket ' + paket +
+        ' dengan program ' + minat + ' sudah tersimpan. Tim FitZone akan menghubungi ' +
+        telepon + ' maksimal satu hari kerja.';
 
-    tampilNotifikasi('Pendaftaran berhasil dikirim');
+      form.classList.add('hidden');
+      pesanSukses.classList.remove('hidden');
+      pesanSukses.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      tampilNotifikasi('Pendaftaran berhasil disimpan');
+      tombolKirim.disabled = false;
+    }).catch(function (err) {
+      tampilNotifikasi(err.message || 'Pendaftaran gagal disimpan');
+      tombolKirim.disabled = false;
+    });
   });
 
   // Hilangkan tanda error saat isian diperbaiki
