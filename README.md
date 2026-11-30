@@ -73,5 +73,3 @@ File bersifat statis. Deploy ke Vercel, Netlify, atau GitHub Pages. Pastikan ala
 5. Masuk dengan akun admin, buka halaman admin, lalu tunjukkan semua data.
 6. Buka tab Network pada DevTools saat demo untuk menunjukkan request dan response API.
 7. Jelaskan tabel `profiles`, tabel `pendaftaran`, foreign key, dan aturan akses.
-
-Rincian perubahan pada tampilan setelah UTS ada di `PERUBAHAN-UTS.md`.
