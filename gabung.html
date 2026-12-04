@@ -17,7 +17,7 @@
       extend: {
         colors: {
           biru:    '#2563eb',
-          biru tua:'#1d4ed8',
+          'biru tua':'#1d4ed8',
           Abu:     '#6b7280'
         },
         fontFamily: {
@@ -42,26 +42,7 @@
 </script>
 
 <!-- Wrapper anti-crash script.js untuk multi-page tanpa ubah file js -->
-<script>
-  (function(){
-    let orig = Document.prototype.addEventListener;
-    Document.prototype.addEventListener = function(type, listener){
-      if(type === 'DOMContentLoaded'){
-        let wrapped = function(){
-          try{ window.menuMobile && window.menuMobile(); }catch(e){}
-          try{ window.gantiTema && window.gantiTema(); }catch(e){}
-          try{ if(document.getElementById('barProgres')) window.scrollHalaman && window.scrollHalaman(); }catch(e){}
-          try{ window.animasiScroll && window.animasiScroll(); }catch(e){}
-          try{ if(document.querySelector('[data-periode]')) window.gantiHarga && window.gantiHarga(); }catch(e){}
-          try{ if(document.getElementById('formGabung')) window.validasiGabung && window.validasiGabung(); }catch(e){}
-          try{ if(document.getElementById('tahun')) window.isiTahun && window.isiTahun(); }catch(e){}
-        };
-        return orig.call(this, type, wrapped);
-      }
-      return orig.call(this, type, listener);
-    };
-  })();
-</script>
+
 
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -293,12 +274,6 @@
           <p class="pesan-error">Format email belum benar.</p>
         </div>
 
-        <div class="baris-input mt-4" id="barisPassword">
-          <label class="label-form" for="password">Password Akun</label>
-          <input type="password" class="input-form" id="password" placeholder="Minimal 6 karakter">
-          <p class="pesan-error">Password minimal 6 karakter.</p>
-        </div>
-
         <div class="baris-input mt-4" id="barisHp">
           <label class="label-form" for="hp">Nomor WhatsApp</label>
           <input type="tel" class="input-form" id="hp" placeholder="081234567890">
@@ -470,5 +445,17 @@
 <script src="js/database-config.js"></script>
 <script src="js/database.js"></script>
 <script src="js/script.js"></script>
+<script src="js/auth-ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',async function(){
+  const u=await window.db.pengguna();
+  if(!u){location.href='login.html';return;}
+  const p=await window.db.currentProfile();
+  if(p&&p.role==='admin'){location.href='admin.html';return;}
+  const n=document.getElementById('nama'),e=document.getElementById('email');
+  if(n&&p&&p.nama)n.value=p.nama;
+  if(e)e.value=u.email||'';
+});
+</script>
 </body>
 </html>

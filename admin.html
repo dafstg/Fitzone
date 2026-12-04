@@ -21,24 +21,7 @@ tailwind.config = { theme: { extend: { colors: { biru: '#2563eb', 'biru tua': '#
   }
 })();
 </script>
-<script>
-(function(){
-  let orig = Document.prototype.addEventListener;
-  Document.prototype.addEventListener = function(type, listener){
-    if(type === 'DOMContentLoaded'){
-      let wrapped = function(){
-        try{ window.menuMobile && window.menuMobile(); }catch(e){}
-        try{ window.gantiTema && window.gantiTema(); }catch(e){}
-        try{ if(document.getElementById('barProgres')) window.scrollHalaman && window.scrollHalaman(); }catch(e){}
-        try{ window.animasiScroll && window.animasiScroll(); }catch(e){}
-        try{ if(document.getElementById('tahun')) window.isiTahun && window.isiTahun(); }catch(e){}
-      };
-      return orig.call(this, type, wrapped);
-    }
-    return orig.call(this, type, listener);
-  };
-})();
-</script>
+
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -78,13 +61,13 @@ tailwind.config = { theme: { extend: { colors: { biru: '#2563eb', 'biru tua': '#
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl font-bold text-gray-900">Admin Pendaftaran</h1>
-        <p class="text-sm text-gray-600 mt-1">Akun: <span id="emailPengguna" class="font-semibold"></span></p>
+        <p class="text-sm text-gray-600 mt-1">Admin: <span id="emailPengguna" class="font-semibold"></span></p>
       </div>
       <button type="button" id="keluar" class="tombol tombol-kedua !py-2 !px-4 !text-sm">Keluar</button>
     </div>
     <div class="border border-gray-200 rounded-lg p-6 bg-white shadow-sm mt-6">
       <h2 class="text-lg font-bold text-gray-900">Semua Pendaftaran</h2>
-      <p class="text-sm text-gray-600 mt-1">Ubah paket, program, atau status lalu tekan Simpan. Tombol Hapus menghapus data.</p>
+      <p class="text-sm text-gray-600 mt-1">Admin dapat mengubah nama, paket, program, status, atau menghapus pesanan membership.</p>
       <div id="daftarData" class="mt-5"></div>
     </div>
   </div>
@@ -103,6 +86,7 @@ tailwind.config = { theme: { extend: { colors: { biru: '#2563eb', 'biru tua': '#
 <script src="js/database.js"></script>
 <script src="js/pendaftaran.js"></script>
 <script src="js/script.js"></script>
+<script src="js/auth-ui.js"></script>
 <script>
 (function(){
   function keluar() {
@@ -115,18 +99,19 @@ tailwind.config = { theme: { extend: { colors: { biru: '#2563eb', 'biru tua': '#
     e.preventDefault();
     keluar();
   });
-  window.db.pengguna().then(function (user) {
+  window.db.pengguna().then(async function (user) {
     if (!user) {
       window.location.href = 'login.html';
       return;
     }
-    document.getElementById('emailPengguna').textContent = user.email || '';
+    let profil = await window.db.currentProfile();
+    document.getElementById('emailPengguna').textContent = (profil && profil.nama) || user.email || '';
     window.db.admin().then(function (ada) {
       if (!ada) {
         window.location.href = 'dashboard.html';
         return;
       }
-      window.renderPendaftaran('daftarData');
+      window.renderPendaftaran('daftarData','admin');
     });
   });
 })();

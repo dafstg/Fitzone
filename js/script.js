@@ -633,7 +633,6 @@ function validasiGabung() {
     let paket = form.paket.value;
     let minat = form.minat.value;
     let setuju = form.setuju.checked;
-    let password = form.password.value.trim();
 
     // Daftar isian yang salah
     let salah = [];
@@ -654,12 +653,6 @@ function validasiGabung() {
       document.getElementById('barisEmail').classList.remove('error');
     }
 
-    if (password.length < 6) {
-      document.getElementById('barisPassword').classList.add('error');
-      salah.push('password');
-    } else {
-      document.getElementById('barisPassword').classList.remove('error');
-    }
 
     // Cek nomor telepon
     if (cekTelepon(telepon) === false) {
@@ -805,17 +798,10 @@ function isiTahun() {
    MENJALANKAN SEMUA FUNGSI
    ========================================================== */
 document.addEventListener('DOMContentLoaded', function () {
-  menuMobile();
-  gantiTema();
-  scrollHalaman();
-  animasiAngka();
-  animasiScroll();
-  filterJadwal();
-  filterProgram();
-  modalProgram();
-  gantiHarga();
-  kalkulatorBMI();
-  validasiGabung();
-  accordionFaq();
-  isiTahun();
+  // Inisialisasi setiap fitur secara terpisah agar halaman tanpa komponen tertentu tetap berjalan.
+  [menuMobile, gantiTema, scrollHalaman, animasiAngka, animasiScroll, filterJadwal,
+   filterProgram, modalProgram, gantiHarga, kalkulatorBMI, validasiGabung,
+   accordionFaq, isiTahun].forEach(function (fungsi) {
+    try { fungsi(); } catch (e) { /* Komponen memang tidak tersedia pada halaman ini. */ }
+  });
 });

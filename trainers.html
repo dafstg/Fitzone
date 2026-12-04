@@ -25,23 +25,7 @@
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches) { document.documentElement.classList.add('mode-gelap'); }
   })();
 </script>
-<script>
-  (function(){
-    let orig = Document.prototype.addEventListener;
-    Document.prototype.addEventListener = function(type, listener){
-      if(type==='DOMContentLoaded'){
-        let wrapped = function(){
-          try{ window.menuMobile && window.menuMobile(); }catch(e){}
-          try{ window.gantiTema && window.gantiTema(); }catch(e){}
-          try{ window.animasiScroll && window.animasiScroll(); }catch(e){}
-          try{ if(document.getElementById('tahun')) window.isiTahun && window.isiTahun(); }catch(e){}
-        };
-        return orig.call(this, type, wrapped);
-      }
-      return orig.call(this, type, listener);
-    };
-  })();
-</script>
+
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -205,5 +189,6 @@
 <button type="button" id="tombolAtas" class="fixed bottom-5 right-5 w-11 h-11 bg-biru text-white rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity z-40" aria-label="Kembali ke atas"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="notifikasi" class="notifikasi"></div>
 <script src="js/script.js"></script>
+<script src="js/auth-ui.js"></script>
 </body>
 </html>

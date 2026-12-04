@@ -25,35 +25,7 @@
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches) { document.documentElement.classList.add('mode-gelap'); }
   })();
 </script>
-<script>
-  (function(){
-    let orig = Document.prototype.addEventListener;
-    Document.prototype.addEventListener = function(type, listener){
-      if(type==='DOMContentLoaded'){
-        let wrapped = function(){
-          let safe = function(n, el){
-            try{ if(typeof window[n]==='function' && (!el || document.getElementById(el) || document.querySelector(el))) window[n](); }catch(e){}
-          };
-          try{ window.menuMobile && window.menuMobile(); }catch(e){}
-          try{ window.gantiTema && window.gantiTema(); }catch(e){}
-          try{ if(document.getElementById('barProgres')) window.scrollHalaman && window.scrollHalaman(); }catch(e){}
-          try{ window.animasiAngka && window.animasiAngka(); }catch(e){}
-          try{ window.animasiScroll && window.animasiScroll(); }catch(e){}
-          if(document.getElementById('filterHari')) try{ window.filterJadwal && window.filterJadwal(); }catch(e){}
-          if(document.querySelector('[data-filter-program]')) try{ window.filterProgram && window.filterProgram(); }catch(e){}
-          if(document.getElementById('modalProgram')) try{ window.modalProgram && window.modalProgram(); }catch(e){}
-          if(document.querySelector('[data-periode]')) try{ window.gantiHarga && window.gantiHarga(); }catch(e){}
-          if(document.getElementById('formBmi')) try{ window.kalkulatorBMI && window.kalkulatorBMI(); }catch(e){}
-          if(document.getElementById('formGabung')) try{ window.validasiGabung && window.validasiGabung(); }catch(e){}
-          try{ window.accordionFaq && window.accordionFaq(); }catch(e){}
-          try{ if(document.getElementById('tahun')) window.isiTahun && window.isiTahun(); }catch(e){}
-        };
-        return orig.call(this, type, wrapped);
-      }
-      return orig.call(this, type, listener);
-    };
-  })();
-</script>
+
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -334,5 +306,6 @@
 <div id="notifikasi" class="notifikasi"></div>
 <div id="modalProgram" class="modal"><div class="w-full max-w-lg p-5" id="latarModal"></div><div class="kotak-modal" id="kotakModal"><button type="button" class="tombol-tutup" id="tombolTutup" aria-label="Tutup">&times;</button><div class="p-6 border-b border-gray-200"><p class="text-xs font-bold text-biru" id="modalInfo"></p><h3 class="mt-1 text-2xl font-bold text-gray-900" id="modalJudul"></h3></div><div class="p-6"><p class="text-sm text-gray-600 leading-relaxed" id="modalTeks"></p><div class="mt-5 flex gap-2"><a href="gabung.html" class="tombol tombol-utama flex-1" id="tombolModalDaftar">Daftar Program Ini</a><button type="button" class="tombol tombol-kedua" id="tombolModalTutup">Tutup</button></div></div></div></div>
 <script src="js/script.js"></script>
+<script src="js/auth-ui.js"></script>
 </body>
 </html>

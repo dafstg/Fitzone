@@ -1,139 +1,80 @@
 (function () {
-  function header(token) {
-    let h = { apikey: window.DB_KEY, "Content-Type": "application/json" };
-    if (token) h.Authorization = "Bearer " + token;
+  function header(accessToken) {
+    const h = { apikey: window.DB_KEY, "Content-Type": "application/json" };
+    if (accessToken) h.Authorization = "Bearer " + accessToken;
     return h;
   }
-
-  function token() {
-    return localStorage.getItem("db_token") || "";
-  }
-
-  function simpanSesi(data) {
+  function token() { return localStorage.getItem("db_token") || ""; }
+  function saveSession(data) {
     localStorage.setItem("db_token", data.access_token || "");
     localStorage.setItem("db_email", (data.user && data.user.email) || "");
   }
-
-  function hapusSesi() {
-    localStorage.removeItem("db_token");
-    localStorage.removeItem("db_email");
+  function clearSession() {
+    ["db_token", "db_email", "db_nama", "db_role"].forEach(k => localStorage.removeItem(k));
   }
-
-  async function permintaan(path, opsi) {
-    let respons = await fetch(window.DB_URL + path, opsi);
-    let teks = await respons.text();
-    let isi = null;
-    try { isi = teks ? JSON.parse(teks) : null; } catch (e) { isi = teks; }
-    if (!respons.ok) {
-      let pesan = (isi && (isi.msg || isi.message || isi.error_description)) || ("Gagal " + respons.status);
-      throw new Error(pesan);
-    }
-    return isi;
+  async function request(path, options) {
+    const response = await fetch(window.DB_URL + path, options);
+    const raw = await response.text(); let body = null;
+    try { body = raw ? JSON.parse(raw) : null; } catch (_) { body = raw; }
+    if (!response.ok) throw new Error((body && (body.msg || body.message || body.error_description)) || ("Gagal " + response.status));
+    return body;
   }
-
   async function daftar(nama, email, password) {
-    let isi = await permintaan("/auth/v1/signup", {
-      method: "POST",
-      headers: header(""),
-      body: JSON.stringify({ email: email, password: password, data: { nama: nama } })
-    });
-    if (isi && isi.access_token) simpanSesi(isi);
-    return isi;
+    const result = await request("/auth/v1/signup", { method:"POST", headers:header(""), body:JSON.stringify({email,password,data:{nama}}) });
+    if (result && result.access_token) { saveSession(result); await ensureProfile(result.user, nama); }
+    return result;
   }
-
   async function masuk(email, password) {
-    let isi = await permintaan("/auth/v1/token?grant_type=password", {
-      method: "POST",
-      headers: header(""),
-      body: JSON.stringify({ email: email, password: password })
-    });
-    simpanSesi(isi);
-    return isi;
+    const result = await request("/auth/v1/token?grant_type=password", { method:"POST", headers:header(""), body:JSON.stringify({email,password}) });
+    saveSession(result);
+    await ensureProfile(result.user, result.user && result.user.user_metadata && result.user.user_metadata.nama);
+    return result;
   }
-
   async function keluar() {
-    try {
-      await permintaan("/auth/v1/logout", { method: "POST", headers: header(token()) });
-    } catch (e) {}
-    hapusSesi();
+    try { if (token()) await request("/auth/v1/logout", {method:"POST",headers:header(token())}); } catch (_) {}
+    clearSession();
   }
-
   async function pengguna() {
     if (!token()) return null;
-    try {
-      return await permintaan("/auth/v1/user", { headers: header(token()) });
-    } catch (e) {
-      hapusSesi();
-      return null;
-    }
+    try { return await request("/auth/v1/user", {headers:header(token())}); }
+    catch (_) { clearSession(); return null; }
   }
-
   async function profil(uid) {
-    let isi = await permintaan("/rest/v1/profiles?id=eq." + uid + "&select=role,nama,nim", { headers: header(token()) });
-    return isi && isi[0] ? isi[0] : null;
+    const rows = await request("/rest/v1/profiles?id=eq."+encodeURIComponent(uid)+"&select=id,role,nama", {headers:header(token())});
+    return rows && rows[0] ? rows[0] : null;
   }
-
-  async function simpanProfil(uid, nama) {
-    await permintaan("/rest/v1/profiles", {
-      method: "POST",
-      headers: Object.assign(header(token()), { Prefer: "resolution=merge-duplicates" }),
-      body: JSON.stringify({ id: uid, nama: nama, role: "member" })
-    });
-  }
-
-  async function admin() {
-    let user = await pengguna();
-    if (!user) return false;
+  async function ensureProfile(user, nama) {
+    if (!user) return null;
     let p = await profil(user.id);
-    return !!(p && p.role === "admin");
+    if (!p) {
+      await request("/rest/v1/profiles", {method:"POST",headers:Object.assign(header(token()),{Prefer:"return=representation"}),body:JSON.stringify({id:user.id,nama:nama || (user.user_metadata && user.user_metadata.nama) || (user.email||"").split("@")[0],role:"member"})});
+      p = await profil(user.id);
+    }
+    if (p) { localStorage.setItem("db_nama",p.nama || nama || "Member"); localStorage.setItem("db_role",p.role || "member"); }
+    return p;
   }
-
+  async function currentProfile() { const u=await pengguna(); return u ? await ensureProfile(u) : null; }
+  async function admin() { const p=await currentProfile(); return !!(p && p.role === "admin"); }
   async function daftarPendaftaran() {
-    let user = await pengguna();
-    if (!user) return [];
-    let ada = await admin();
-    let path = "/rest/v1/pendaftaran?select=*&order=created_at.desc";
-    if (!ada) path += "&user_id=eq." + user.id;
-    return await permintaan(path, { headers: header(token()) });
+    const u=await pengguna(); if(!u) throw new Error("Silakan masuk terlebih dahulu");
+    const isAdmin=await admin();
+    let path="/rest/v1/pendaftaran?select=*&order=created_at.desc";
+    if(!isAdmin) path += "&user_id=eq."+encodeURIComponent(u.id);
+    return await request(path,{headers:header(token())});
   }
-
   async function tambahPendaftaran(data) {
-    let user = await pengguna();
-    if (!user) throw new Error("Silakan masuk terlebih dahulu");
-    await simpanProfil(user.id, data.nama);
-    let isi = await permintaan("/rest/v1/pendaftaran", {
-      method: "POST",
-      headers: Object.assign(header(token()), { Prefer: "return=representation" }),
-      body: JSON.stringify(Object.assign({}, data, { user_id: user.id }))
-    });
-    return isi && isi[0] ? isi[0] : null;
+    const u=await pengguna(); if(!u) throw new Error("Silakan masuk terlebih dahulu");
+    const p=await ensureProfile(u,data.nama);
+    const rows=await request("/rest/v1/pendaftaran",{method:"POST",headers:Object.assign(header(token()),{Prefer:"return=representation"}),body:JSON.stringify(Object.assign({},data,{user_id:u.id,status:"Pending"}))});
+    return rows && rows[0] ? rows[0] : null;
   }
-
-  async function ubahPendaftaran(id, data) {
-    return await permintaan("/rest/v1/pendaftaran?id=eq." + id, {
-      method: "PATCH",
-      headers: Object.assign(header(token()), { Prefer: "return=representation" }),
-      body: JSON.stringify(data)
-    });
+  async function ubahPendaftaran(id,data) {
+    if (!(await admin())) throw new Error("Hanya admin yang dapat mengubah pendaftaran");
+    return await request("/rest/v1/pendaftaran?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:Object.assign(header(token()),{Prefer:"return=representation"}),body:JSON.stringify(data)});
   }
-
   async function hapusPendaftaran(id) {
-    return await permintaan("/rest/v1/pendaftaran?id=eq." + id, {
-      method: "DELETE",
-      headers: header(token())
-    });
+    if (!(await admin())) throw new Error("Hanya admin yang dapat menghapus pendaftaran");
+    return await request("/rest/v1/pendaftaran?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:header(token())});
   }
-
-  window.db = {
-    daftar: daftar,
-    masuk: masuk,
-    keluar: keluar,
-    pengguna: pengguna,
-    admin: admin,
-    daftarPendaftaran: daftarPendaftaran,
-    tambahPendaftaran: tambahPendaftaran,
-    ubahPendaftaran: ubahPendaftaran,
-    hapusPendaftaran: hapusPendaftaran,
-    token: token
-  };
+  window.db={daftar,masuk,keluar,pengguna,profil,currentProfile,admin,daftarPendaftaran,tambahPendaftaran,ubahPendaftaran,hapusPendaftaran,token};
 })();
