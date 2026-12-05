@@ -85,6 +85,16 @@ with check (public.is_admin());
 create policy pendaftaran_delete on public.pendaftaran
 for delete using (public.is_admin());
 
+-- Hak akses tabel untuk role bawaan Supabase.
+-- Tanpa ini, PostgREST menolak permintaan dengan "permission denied for table ..."
+-- meskipun RLS policy sudah benar, karena policy hanya menyaring baris setelah
+-- role punya izin pada tabelnya.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.pendaftaran to authenticated;
+revoke all on public.profiles from anon;
+revoke all on public.pendaftaran from anon;
+
 -- Migrasi status lama ke istilah status baru yang digunakan aplikasi.
 alter table public.pendaftaran alter column status set default 'Pending';
 update public.pendaftaran set status = case
